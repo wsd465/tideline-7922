@@ -15,6 +15,13 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 BASE_URL = "https://github.com/wsd465/tideline-7922/releases/download/v1.1/"
+# The release ZIPs predate the project owner's confirmation on 2026-12-16.
+UPDATED_DOCUMENTS = {
+    "BB-2730/02_assets/权属与授权附件.md",
+    "BB-2730/交付说明.md",
+    "BB-2730/manifest.json",
+    "BB-2730/SHA256SUMS.txt",
+}
 
 
 def digest(path):
@@ -91,6 +98,18 @@ def extract(archive, folder):
             target.parent.mkdir(parents=True, exist_ok=True)
             with tempfile.TemporaryDirectory(dir=target.parent) as scratch:
                 temp = Path(scratch) / "file"
+                if entry.filename in UPDATED_DOCUMENTS:
+                    shutil.copyfile(HERE / entry.filename, temp)
+                    if target.exists():
+                        current = digest(target)
+                        if current == digest(temp):
+                            continue
+                        with source.open(entry) as original:
+                            if current != hashlib.file_digest(original, "sha256").hexdigest():
+                                raise FileExistsError(f"Locally edited document: {target}")
+                    temp.replace(target)
+                    print("DOCUMENT", entry.filename, flush=True)
+                    continue
                 with source.open(entry) as reader, temp.open("xb") as writer:
                     shutil.copyfileobj(reader, writer, 1024 * 1024)
                 if target.exists():

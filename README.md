@@ -14,7 +14,7 @@ BB-2730/2730 · 海蚀柱｜连续三道浪叠加冲高
 python restore.py ./restored
 ~~~
 
-使用 Python 3.11 或以上版本。脚本逐段校验 SHA-256，再重组并解压十个 ZIP，最后校验逐文件清单。首次运行请使用空目录。中途断网后在原目录重新执行即可续传。Windows 如有系统 curl，将使用其受信任证书。完整工程位于 `restored/BB-2730`。
+使用 Python 3.11 或以上版本。脚本逐段校验 SHA-256，重组并解压十个 ZIP，然后采用本仓库的授权附件、交付说明、manifest.json 和 SHA256SUMS.txt，核验 5,325 项文件摘要。首次运行请使用空目录。中途断网后在原目录重新执行即可续传。Windows 如有系统 curl，将使用其受信任证书。完整工程位于 `restored/BB-2730`。
 
 在 Blender 4.5.3 LTS 中打开 restored/BB-2730/01_project/TIDELINE.blend。无 OptiX 可切 CPU 与 OpenImageDenoise。镜头共 480 帧，1920 × 1080，24 fps，20.00 秒。按每秒 25 元计 500 元。第 1、240、480 帧重渲核对图随分包交付。
 
@@ -43,7 +43,7 @@ blender -b --factory-startup --python-exit-code 1 -P portable_check.py -- restor
 
 [20 秒成片](https://github.com/wsd465/tideline-7922/releases/download/v1.1/TIDELINE_20s_1080p24.mp4) · [v1.1 发布页](https://github.com/wsd465/tideline-7922/releases/tag/v1.1) · [229 个分片的大小与摘要](parts.json) · [恢复工具](restore.py) · [本地分片重组与重开记录](audit/restore.txt)
 
-发布页标记为 Pre-release 期间分片仍在传输和复核，尚未上传的分片会返回 404。待发布页转为正式版后再下载整套文件。已有全部分片时，把它们放在同一目录，可离线重组。
+229 个分片已全部通过摘要核验和匿名下载抽查。原始 ZIP 打包早于授权确认，请使用本版恢复工具取得更新后的文件。已有全部分片时，把它们放在同一目录，可离线重组。
 
 ~~~text
 python restore.py ./restored --parts-dir ./transfer
@@ -53,4 +53,4 @@ python restore.py ./restored --parts-dir ./transfer
 
 ## 创作与授权
 
-项目以 AI 辅助编程制作。环境贴图来源、署名与 CC0 依据详见 [素材清单](BB-2730/02_assets/素材清单.csv) 和 [许可记录](BB-2730/02_assets/license_evidence.json)。[权属与授权附件](BB-2730/02_assets/权属与授权附件.md) 为待签版本。公开供核验不代表已签署授权、已转让权利或客户已验收。
+项目以 AI 辅助编程制作。环境贴图来源、署名与 CC0 依据详见 [素材清单](BB-2730/02_assets/素材清单.csv) 和 [许可记录](BB-2730/02_assets/license_evidence.json)。交付方于 2026 年 12 月 16 日确认授权本订单客户按双方约定用途使用本次制作的 Blender 工程及成片。详见[权属与授权附件](BB-2730/02_assets/权属与授权附件.md)。

@@ -3,7 +3,7 @@
   "order": 7922,
   "series": "BB-2730/2730",
   "version": "1.1",
-  "status": "client review; authorization pending",
+  "status": "client review",
   "main": "01_project/TIDELINE.blend",
   "generator": "Blender 4.5.3 LTS",
   "solver": "Mantaflow FLIP, UNI and BOBJ, 120, mesh 2x; transported point cache PC2",
@@ -28,10 +28,11 @@
     "USD_bid_target": 69
   },
   "rights": {
-    "draft": "02_assets/权属与授权附件.md",
+    "authorization": "02_assets/权属与授权附件.md",
+    "scope": "本订单客户按双方约定用途使用本次制作的 Blender 工程及成片",
+    "confirmation": "Confirmed by the delivery side on 2026-12-16",
     "BOM": "02_assets/素材清单.csv",
     "evidence": "02_assets/license_evidence.json",
-    "signature": "pending",
     "third_party": "Kloppenheim 01 Pure Sky / CC0"
   },
   "crosscheck": "08_preview/tests/comparison.csv",
@@ -45,7 +46,7 @@
     },
     "02_assets": {
       "files": 4,
-      "bytes": 12971563
+      "bytes": 12972025
     },
     "03_cache": {
       "files": 4803,
