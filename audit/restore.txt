@@ -1,0 +1,22 @@
+Windows / Python 3.12.16 / Blender 4.5.3 LTS
+Local transfer parts, new directory on the same machine. Output excerpts.
+
+> python -X utf8 -u restore.py ..\restore-validation --parts-dir ..\transfer
+ZIP SHA256 OK BB-2730_01_of_10.zip
+ZIP SHA256 OK BB-2730_02_of_10.zip
+ZIP SHA256 OK BB-2730_03_of_10.zip
+ZIP SHA256 OK BB-2730_04_of_10.zip
+ZIP SHA256 OK BB-2730_05_of_10.zip
+ZIP SHA256 OK BB-2730_06_of_10.zip
+ZIP SHA256 OK BB-2730_07_of_10.zip
+ZIP SHA256 OK BB-2730_08_of_10.zip
+ZIP SHA256 OK BB-2730_09_of_10.zip
+ZIP SHA256 OK BB-2730_10_of_10.zip
+SHA256 OK 5325
+
+> blender -b --factory-startup --python-exit-code 1 -P portable_check.py -- ..\restore-validation\BB-2730
+CHECK {"file": "01_project/main.blend", "version": "4.5.3 LTS", "range": [1, 480], "fps": 24, "missing": [], "libraries": 0, "collider": true, "mesh_vertices": {"1": 96598, "100": 143954, "214": 165156, "240": 159412, "334": 223366, "480": 138788}}
+CHECK {"file": "01_project/open_water.blend", "version": "4.5.3 LTS", "range": [1, 480], "fps": 24, "missing": [], "libraries": 0, "collider": false, "mesh_vertices": {"1": 86048, "100": 135412, "214": 126424, "240": 130336, "334": 147786, "480": 111164}}
+CHECK {"file": "05_edit/Assembly.blend", "version": "4.5.3 LTS", "range": [1, 480], "fps": 24, "missing": [], "libraries": 0, "image_count": 480, "sound": true}
+CHECK {"file": "01_project/TIDELINE.blend", "version": "4.5.3 LTS", "range": [1, 480], "fps": 24, "missing": [], "libraries": 0, "collider": true, "mesh_vertices": {"1": 96598, "100": 143954, "214": 165156, "240": 159412, "334": 223366, "480": 138788}, "samples": 16, "view": "AgX", "output": "//..\\04_render\\SH010\\SH010_", "camera_animation": true}
+PASS 4 projects / 480 frames / 0 missing

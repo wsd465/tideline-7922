@@ -8,9 +8,15 @@ BB-2730/2730 · 海蚀柱｜连续三道浪叠加冲高
 
 ## 打开工程
 
-本仓库包含可编辑主场景、两组独立求解工程、后期工程、重建源码、低码率小样、检测数据和权属材料。完整工程约 18.84 GB。解压全部十个独立 ZIP 到同一父目录，合并 BB-2730 文件夹，每卷用 Volumes.sha256 校验。请留出 45 GB 空间。GitHub 自动生成的 Source code 压缩包不含完整缓存、母版和逐帧图。
+本仓库包含可编辑主场景、两组独立求解工程、后期工程、重建源码、低码率小样、检测数据和权属材料。全套压缩分卷共 18.84 GB，请预留 45 GB 空间。请下载仓库源码并解压，在仓库根目录运行下列命令。源码包只含工程、预览和核验材料，完整缓存、逐帧图和成片通过发布页分片恢复。
 
-在 Blender 4.5.3 LTS 中打开 BB-2730/01_project/TIDELINE.blend。无 OptiX 可切 CPU 与 OpenImageDenoise。镜头共 480 帧，1920 × 1080，24 fps，20.00 秒。按每秒 25 元计 500 元。第 1、240、480 帧重渲核对图随分包交付。
+~~~text
+python restore.py ./restored
+~~~
+
+使用 Python 3.11 或以上版本。脚本逐段校验 SHA-256，再重组并解压十个 ZIP，最后校验逐文件清单。首次运行请使用空目录。中途断网后在原目录重新执行即可续传。Windows 如有系统 curl，将使用其受信任证书。完整工程位于 `restored/BB-2730`。
+
+在 Blender 4.5.3 LTS 中打开 restored/BB-2730/01_project/TIDELINE.blend。无 OptiX 可切 CPU 与 OpenImageDenoise。镜头共 480 帧，1920 × 1080，24 fps，20.00 秒。按每秒 25 元计 500 元。第 1、240、480 帧重渲核对图随分包交付。
 
 ## 物理验证
 
@@ -22,11 +28,11 @@ BB-2730/2730 · 海蚀柱｜连续三道浪叠加冲高
 | 214 | 2.925 | 0.8251 | 2.0999 |
 | 334 | 5.675 | 1.325 | 4.350 |
 
-将仓库根目录下的检查脚本放在解压出的 BB-2730 文件夹旁。使用 Python 3.11 以上标准库及 Blender 4.5.3 LTS，在该父目录执行以下命令。
+恢复后可在仓库根目录使用 Python 3.11 以上版本和 Blender 4.5.3 LTS 复核。
 
 ~~~text
-python verify_tide.py BB-2730
-blender -b --factory-startup --python-exit-code 1 -P portable_check.py -- BB-2730
+python verify_tide.py restored/BB-2730
+blender -b --factory-startup --python-exit-code 1 -P portable_check.py -- restored/BB-2730
 ~~~
 
 [原始核验结果](audit/expected.json) · [四工程重开记录](audit/checks.txt) · [同帧重渲平均误差](audit/rerender.json) · [分卷摘要](Volumes.sha256)
@@ -35,18 +41,15 @@ blender -b --factory-startup --python-exit-code 1 -P portable_check.py -- BB-273
 
 ## 完整文件
 
-分卷全部可用且校验通过后再合并解压。完整母版位于 07_output，缓存位于 03_cache，逐帧图位于 04_render。
+[20 秒成片](https://github.com/wsd465/tideline-7922/releases/download/v1.1/TIDELINE_20s_1080p24.mp4) · [v1.1 发布页](https://github.com/wsd465/tideline-7922/releases/tag/v1.1) · [229 个分片的大小与摘要](parts.json) · [恢复工具](restore.py) · [本地分片重组与重开记录](audit/restore.txt)
 
-- [BB-2730_01_of_10.zip](https://github.com/wsd465/tideline-7922/releases/download/v1.1/BB-2730_01_of_10.zip)
-- [BB-2730_02_of_10.zip](https://github.com/wsd465/tideline-7922/releases/download/v1.1/BB-2730_02_of_10.zip)
-- [BB-2730_03_of_10.zip](https://github.com/wsd465/tideline-7922/releases/download/v1.1/BB-2730_03_of_10.zip)
-- [BB-2730_04_of_10.zip](https://github.com/wsd465/tideline-7922/releases/download/v1.1/BB-2730_04_of_10.zip)
-- [BB-2730_05_of_10.zip](https://github.com/wsd465/tideline-7922/releases/download/v1.1/BB-2730_05_of_10.zip)
-- [BB-2730_06_of_10.zip](https://github.com/wsd465/tideline-7922/releases/download/v1.1/BB-2730_06_of_10.zip)
-- [BB-2730_07_of_10.zip](https://github.com/wsd465/tideline-7922/releases/download/v1.1/BB-2730_07_of_10.zip)
-- [BB-2730_08_of_10.zip](https://github.com/wsd465/tideline-7922/releases/download/v1.1/BB-2730_08_of_10.zip)
-- [BB-2730_09_of_10.zip](https://github.com/wsd465/tideline-7922/releases/download/v1.1/BB-2730_09_of_10.zip)
-- [BB-2730_10_of_10.zip](https://github.com/wsd465/tideline-7922/releases/download/v1.1/BB-2730_10_of_10.zip)
+发布页标记为 Pre-release 期间分片仍在传输和复核，尚未上传的分片会返回 404。待发布页转为正式版后再下载整套文件。已有全部分片时，把它们放在同一目录，可离线重组。
+
+~~~text
+python restore.py ./restored --parts-dir ./transfer
+~~~
+
+每个 ZIP 独立解压到同一父目录。成片在 `07_output`，缓存位于 `03_cache`，逐帧图位于 `04_render/SH010`。请保留 `SHA256SUMS.txt` 和各目录的相对位置。
 
 ## 创作与授权
 
