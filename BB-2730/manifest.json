@@ -1,0 +1,75 @@
+{
+  "project": "TIDELINE / 潮汐三击",
+  "order": 7922,
+  "series": "BB-2730/2730",
+  "version": "1.1",
+  "status": "client review; authorization pending",
+  "main": "01_project/TIDELINE.blend",
+  "generator": "Blender 4.5.3 LTS",
+  "solver": "Mantaflow FLIP, UNI and BOBJ, 120, mesh 2x; transported point cache PC2",
+  "fps": 24,
+  "duration_seconds": 20,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "frames": [
+    1,
+    480
+  ],
+  "render": "Cycles / 16 samples / OptiX / AgX / PNG 16-bit RGB",
+  "shots": "shotlist.csv",
+  "audio": "06_audio/Breaker_flux.wav",
+  "video": "07_output/TIDELINE_20s_1080p24.mp4",
+  "video_sha256": "22c83cd8bf359939fa6fc3ddbe0fbd06b9c62f663392d009616ff649754959c8",
+  "price": {
+    "CNY_per_second": 25,
+    "CNY_total": 500,
+    "USD_bid_target": 69
+  },
+  "rights": {
+    "draft": "02_assets/权属与授权附件.md",
+    "BOM": "02_assets/素材清单.csv",
+    "evidence": "02_assets/license_evidence.json",
+    "signature": "pending",
+    "third_party": "Kloppenheim 01 Pure Sky / CC0"
+  },
+  "crosscheck": "08_preview/tests/comparison.csv",
+  "transfer": "08_preview/transfer.json",
+  "review": "08_preview/media_check.json",
+  "checksums": "SHA256SUMS.txt",
+  "directories": {
+    "01_project": {
+      "files": 12,
+      "bytes": 26747644
+    },
+    "02_assets": {
+      "files": 4,
+      "bytes": 12971563
+    },
+    "03_cache": {
+      "files": 4803,
+      "bytes": 13990841304
+    },
+    "04_render": {
+      "files": 480,
+      "bytes": 4637128719
+    },
+    "05_edit": {
+      "files": 1,
+      "bytes": 508418
+    },
+    "06_audio": {
+      "files": 1,
+      "bytes": 3840044
+    },
+    "07_output": {
+      "files": 1,
+      "bytes": 118036914
+    },
+    "08_preview": {
+      "files": 20,
+      "bytes": 53006876
+    }
+  }
+}

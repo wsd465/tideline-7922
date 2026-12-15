@@ -1,0 +1,53 @@
+{
+  "blender": "4.5.3 LTS",
+  "relative_paths": [
+    "//../03_cache/spindrift_main/foam.pc2",
+    "//../03_cache/spindrift_main/mist.pc2",
+    "//../03_cache/main"
+  ],
+  "missing": [],
+  "linked_libraries": 0,
+  "baked_mesh": true,
+  "frame_range": [
+    1,
+    480
+  ],
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "samples": 16,
+  "format": "PNG",
+  "depth": "16",
+  "view": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "output": "//../04_render/SH010/SH010_",
+  "verified_frames": [
+    {
+      "frame": 1,
+      "mesh_vertex_count": 96598
+    },
+    {
+      "frame": 100,
+      "mesh_vertex_count": 143954
+    },
+    {
+      "frame": 214,
+      "mesh_vertex_count": 165156
+    },
+    {
+      "frame": 240,
+      "mesh_vertex_count": 159412
+    },
+    {
+      "frame": 334,
+      "mesh_vertex_count": 223366
+    },
+    {
+      "frame": 480,
+      "mesh_vertex_count": 138788
+    }
+  ],
+  "relocation": "Copied sources, assets and simulation caches; launched with Blender factory startup."
+}

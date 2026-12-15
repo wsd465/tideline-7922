@@ -1,0 +1,5 @@
+CHECK {"file": "01_project/main.blend", "version": "4.5.3 LTS", "range": [1, 480], "fps": 24, "missing": [], "libraries": 0, "collider": true, "mesh_vertices": {"1": 96598, "100": 143954, "214": 165156, "240": 159412, "334": 223366, "480": 138788}}
+CHECK {"file": "01_project/open_water.blend", "version": "4.5.3 LTS", "range": [1, 480], "fps": 24, "missing": [], "libraries": 0, "collider": false, "mesh_vertices": {"1": 86048, "100": 135412, "214": 126424, "240": 130336, "334": 147786, "480": 111164}}
+CHECK {"file": "05_edit/Assembly.blend", "version": "4.5.3 LTS", "range": [1, 480], "fps": 24, "missing": [], "libraries": 0, "image_count": 480, "sound": true}
+CHECK {"file": "01_project/TIDELINE.blend", "version": "4.5.3 LTS", "range": [1, 480], "fps": 24, "missing": [], "libraries": 0, "collider": true, "mesh_vertices": {"1": 96598, "100": 143954, "214": 165156, "240": 159412, "334": 223366, "480": 138788}, "samples": 16, "view": "AgX", "output": "//..\\04_render\\SH010\\SH010_", "camera_animation": true}
+PASS 4 projects / 480 frames / 0 missing

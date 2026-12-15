@@ -1,0 +1,15 @@
+{
+  "retrieved": "2026-12-15",
+  "asset": "Kloppenheim 01 (Pure Sky)",
+  "creator": "Greg Zaal",
+  "sky_edits": "Jarod Guest",
+  "source": "https://polyhaven.com/a/kloppenheim_01_puresky",
+  "asset_info": "https://api.polyhaven.com/info/kloppenheim_01_puresky",
+  "asset_files": "https://api.polyhaven.com/files/kloppenheim_01_puresky",
+  "license": "CC0 1.0 Universal",
+  "publisher_license": "https://polyhaven.com/license",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "expected_md5": "6f090dd65ba66ab4fa1120151653cd8f",
+  "local_sha256": "e667700214b1141dd0890c6e45decf9c84964b3c6596b717a48c56e3d893bde3",
+  "bytes": 12968721
+}

@@ -1,0 +1,1 @@
+完整二进制文件见 [v1.1 的十个独立分包](https://github.com/wsd465/tideline-7922/releases/tag/v1.1)。下载后解压至同一目录。校验表位于项目上一级的 Volumes.sha256。
