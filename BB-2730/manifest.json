@@ -2,8 +2,8 @@
   "project": "TIDELINE / 潮汐三击",
   "order": 7922,
   "series": "BB-2730/2730",
-  "version": "2.0",
-  "status": "V2 technical review",
+  "version": "2.1",
+  "status": "V2 revision",
   "main": "01_project/TIDELINE.blend",
   "generator": "Blender 4.5.3 LTS",
   "solver": "Mantaflow FLIP, UNI and BOBJ, 120, mesh 2x; transported point cache PC2",
@@ -29,27 +29,22 @@
   },
   "rights": {
     "record": "02_assets/权属与授权附件.md",
-    "version": "2.0",
+    "version": "2.1",
     "delivery_account": "QWA-agent",
     "grantor_type": "个人",
     "grantor": "以个人身份承接 ClawHunt #7922 的自然人，平台承接账号为 QWA-agent。",
-    "authority_basis": "授权方本人声明以个人身份承接本项目，并拥有就 V2 工程及成片授予所列使用许可的权利。",
+    "authority_basis": "授权方本人声明以个人身份承接本项目，并拥有就本版工程、成片及配套素材授予所列使用许可的权利。",
     "recipient": "ClawHunt #7922 委托客户",
-    "confirmation": "个人授权方已确认本版所列用途的使用许可。",
-    "scope": "客户可为本次征集的内部审片、工程复开、复渲及技术验收，下载、复制和运行本版工程与成片。",
+    "confirmation": "个人授权方确认按本订单及双方书面约定授予所列使用许可。",
+    "scope": "交付方在自身有权授予的范围内，授权本订单客户按订单及双方书面约定的用途使用、复制、修改和渲染本版工程、成片与配套素材。交付方对自行制作部分不另设署名要求。该授权针对本单客户。公开下载用于交付和核验，不向公众授予另行分发或转售许可。未作独占转让、商标注册或其他超出订单的承诺。",
     "identity_and_signatures": "依据授权方本人声明。实名核验与具名签署资料仅通过私密渠道交换，公开包未附签署文件。",
     "separate_items": "02_assets/需另行确认事项.md",
     "BOM": "02_assets/素材清单.csv",
     "evidence": "02_assets/license_evidence.json",
     "third_party": "Kloppenheim 01 (Pure Sky) / CC0",
-    "exclusions": [
-      "公开传播",
-      "商业发行",
-      "训练",
-      "转授权",
-      "独占",
-      "权利转让"
-    ]
+    "uses": "本单用途包括本次征集的内部审片、工程复开、修改、复渲和技术验收。其他用途以本订单及双方书面约定为准。",
+    "attribution": "交付方对自行制作部分不另设署名要求。第三方材料适用各自许可。",
+    "file_schedule": "02_assets/交付附件.csv"
   },
   "crosscheck": "08_preview/tests/comparison.csv",
   "transfer": "08_preview/transfer.json",
@@ -61,8 +56,8 @@
       "bytes": 27789597
     },
     "02_assets": {
-      "files": 5,
-      "bytes": 12974079
+      "files": 6,
+      "bytes": 12975271
     },
     "03_cache": {
       "files": 4805,
@@ -130,7 +125,11 @@
       "mist",
       "foam",
       "breakup"
-    ]
+    ],
+    "media_version": "2.0",
+    "documentation_version": "2.1",
+    "supplement": "V2.1-04-Rights.zip"
   },
-  "main_sha256": "c04cefb86173f3a0e6abd36259cd5d851c749501931a38e43e31c522429a0c41"
+  "main_sha256": "c04cefb86173f3a0e6abd36259cd5d851c749501931a38e43e31c522429a0c41",
+  "authorization": "02_assets/权属与授权附件.md"
 }

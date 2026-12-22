@@ -1,46 +1,47 @@
 # 潮汐三击　TIDELINE
 
-BB-2730/2730 · 海蚀柱连续三道浪叠加冲高 · V2 · Blender 4.5.3 LTS
+BB-2730/2730 · 海蚀柱连续三道浪叠加冲高 · v2.1 · Blender 4.5.3 LTS
 
-[20 秒审片小样](BB-2730/08_preview/SH010_review.mp4)　·　[第三次冲高同帧对照](BB-2730/08_preview/V2/V1-V2_F325-F372.mp4)　·　[有柱与撤柱](BB-2730/08_preview/AB_runup.mp4)　·　[返修核对](BB-2730/08_preview/V2/返修核对.md)
+[下载 v2.1 恢复工具](https://github.com/wsd465/tideline-7922/releases/download/v2.1/TIDELINE-v2.1-Tools.zip)　·　[20 秒审片](BB-2730/08_preview/SH010_review.mp4)　·　[第三道浪同帧对照](BB-2730/08_preview/V2/V1-V2_F325-F372.mp4)　·　[撤柱对照](BB-2730/08_preview/AB_runup.mp4)　·　[返修核对](BB-2730/08_preview/V2/返修核对.md)
 
-![第三道浪对照，左侧 V1，右侧 V2](BB-2730/08_preview/V2/V1-V2.jpg)
+v2.1 是本次正式返修版本。工程、成片及缓存沿用 v2.0。请使用本版工具和[权属与授权附件](BB-2730/02_assets/权属与授权附件.md)。已有工程的客户无需重复下载未改动的缓存。
 
-## 下载与恢复
+[主文件与校验值](BB-2730/02_assets/交付附件.csv)　·　[素材清单](BB-2730/02_assets/素材清单.csv)　·　[许可证据](BB-2730/02_assets/license_evidence.json)　·　[工程清单](BB-2730/manifest.json)　·　[客户配合事项](BB-2730/02_assets/需另行确认事项.md)
 
-下载并解压 [V2 仓库源码](https://github.com/wsd465/tideline-7922/archive/refs/tags/v2.0.zip)，在解压后的仓库根目录运行下方命令。也可使用 [V2 发布页](https://github.com/wsd465/tideline-7922/releases/tag/v2.0) 的 TIDELINE-V2-Tools.zip 小型工具包。需要 Python 3.11 或更高版本，只使用标准库。Windows 可将 python 替换为 py。
+## 恢复工程
 
-**已有完整 v1.1**　把下方 restored/BB-2730 换成已有工程目录。程序只下载 2.51 GB 的增量文件，保留原工程，另建 V2/BB-2730。请为增量包与新工程预留 25 GB。
+解压 v2.1 工具包或[本版仓库源码](https://github.com/wsd465/tideline-7922/archive/refs/tags/v2.1.zip)，在含有 restore.py 的目录打开终端。使用 Python 3.11 或以上版本，按实际情况选择一条命令。Windows 可将 python 换成 py。恢复结果写入新目录 V21/BB-2730。
 
-~~~text
-python restore.py V2 --base restored/BB-2730
-~~~
+| 已有文件 | 命令 | 下载内容 |
+|---|---|---|
+| 已有 v1.1 完整工程 | `python restore.py V21 --base restored/BB-2730` | 仅 2.51 GB 增量，预留 25 GB |
+| 已有 v2.0 完整工程 | `python restore.py V21 --base V2/BB-2730 --v2` | 直接使用工具包所附更新文件，预留 22 GB |
+| 从零开始 | `python restore.py V21` | 自动拉取底包和增量，预留 45 GB |
 
-**首次下载**　运行下面这一条即可。程序先获取 [v1.1 底包](https://github.com/wsd465/tideline-7922/releases/tag/v1.1) 的十卷，再获取 V2 的三卷。只提取一套最终 V2 工程，预留 45 GB。仅下载仓库源码无法播放完整仿真。
+将 --base 后的示例目录换成实际工程根目录。工具自动合并分片，逐项校验并保留原件。网络中断可重新执行原命令。如果已开始解压，请先给不完整的 BB-2730 目录改名。下载源码本身不包含大型缓存和逐帧图。
 
-~~~text
-python restore.py V2
-~~~
+## 手动安装
 
-**仅需要三个 V2 ZIP**　运行 python restore.py V2 --zip-only。若所有分片都已下载到同一目录，可在命令后追加 --parts-dir 路径。网络中断后可重新执行相同命令续传。若已开始解压且中断，请保留下载的 ZIP，并给未完成的 BB-2730 文件夹改名后再运行。
+在完整的 [v1.1 底包](https://github.com/wsd465/tideline-7922/releases/tag/v1.1) 副本上依次解压以下四个 ZIP，合并同名目录并覆盖副本中的旧文件。使用 `python restore.py V21 --zip-only` 可获得四个 ZIP。已有完整 v2.0 时只需最后一个 ZIP。v2.1 授权和清单替代先前版本。
 
-| 文件 | 内容 | 分片 |
-|---|---|---:|
-| V2-01-Project.zip | 主工程、成片、预览、授权附件和核验资料 | 9 |
-| V2-02-Whitewater.zip | 水雾、泡沫、碎浪 PC2 与输运统计 | 18 |
-| V2-03-Frames.zip | 更新的 F287–480 共 194 张 PNG | 74 |
+| 分卷 | 交付内容 | 位置 |
+|---|---|---|
+| V2-01-Project.zip | 主工程、成片、声音、重建脚本与同帧对照 | v2.0，9 段 |
+| V2-02-Whitewater.zip | 水雾、泡沫和碎浪飞滴缓存 | v2.0，18 段 |
+| V2-03-Frames.zip | F287–480 更新帧 | v2.0，74 段 |
+| V2.1-04-Rights.zip | 权属附件、客户配合事项、素材和文件清单、说明及校验值 | v2.1 工具包内 |
 
-原始分片须按序合并后才可解压。程序核验每段、每卷和最终文件。手动安装请在完整 v1.1 工程的副本上合并三卷，同名文件使用新版。请勿覆盖原版。具体位置见[缓存定位](BB-2730/08_preview/V2/缓存定位.md)和[分片索引](V2-parts.json)。
+[原始增量三卷](https://github.com/wsd465/tideline-7922/releases/tag/v2.0)　·　[缓存恢复路径](BB-2730/08_preview/V2/缓存定位.md)　·　[分片索引](V2-parts.json)　·　[本版补充分卷校验值](V2.1-Rights.sha256)
 
 ## 复核
 
-主工程为 V2/BB-2730/01_project/TIDELINE.blend。成片位于 V2/BB-2730/07_output/TIDELINE_20s_1080p24.mp4。20 秒，1920 × 1080，24 fps，F1–480。两组 FLIP 缓存保持原样，第三次冲高调整了高处液面与远海的衔接、飞沫回落及柱侧泡沫。F100、F214、F334 撤柱后原迎浪面高度分别降低 1.3500、2.0999、4.3500 米。
+主工程为 V21/BB-2730/01_project/TIDELINE.blend。成片为 V21/BB-2730/07_output/TIDELINE_20s_1080p24.mp4。全片 20 秒，1920 × 1080，24 fps，F1–480。两组 FLIP 缓存不变。修正了第三次冲高时的水体拉伸，调整飞沫回落与柱侧泡沫。F100、F214、F334 撤柱后原迎浪面高度分别降低 1.3500、2.0999、4.3500 米。
 
 ~~~text
-python verify_tide.py V2/BB-2730
-blender -b --factory-startup --python-exit-code 1 -P portable_check.py -- V2/BB-2730
+python verify_tide.py V21/BB-2730
+blender -b --factory-startup --python-exit-code 1 -P portable_check.py -- V21/BB-2730
 ~~~
 
-[复开实测](恢复实测.md)　·　[交付与重建说明](BB-2730/交付说明.md)　·　[清单](BB-2730/manifest.json)　·　[授权附件](BB-2730/02_assets/权属与授权附件.md)　·　[需另行确认事项](BB-2730/02_assets/需另行确认事项.md)
+[复开实测](恢复实测.md)　·　[交付与重建说明](BB-2730/交付说明.md)
 
-本版授权以 V2 附件为准。公开取件用于核验，授权对象为本单委托客户。第三方素材见[清单](BB-2730/02_assets/素材清单.csv)与[许可记录](BB-2730/02_assets/license_evidence.json)。[原版工程与文件记录](https://github.com/wsd465/tideline-7922/tree/e5168bc7f165e489a893e2cda7b10d6087ca5cab)保留供比对。
+![原版与返修版同帧对照](BB-2730/08_preview/V2/V1-V2.jpg)

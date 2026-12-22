@@ -16,7 +16,8 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 from contextlib import ExitStack
 from apply_v2 import read_list
-PROJECT_SHA = "022b6f94f873fea3afb9c983048b6a74ce12e3734dc5804576cd0102e4e13bd1"
+PROJECT_SHA = "efa809ad66db1a999d0e21d431d0e9347b1e3d8c04c48e08602584146890f3fb"
+SUPPLEMENT_SHA = "6942e893ee66fbe80d887410950b6f84984b3931db863953583e5f2e30489982"
 BASE_URL = ""
 def digest(path):
     with path.open("rb") as stream:
@@ -135,7 +136,7 @@ def restore(folder, source, archives):
                 raise ValueError('Checksum mismatch: '+key)
             if not j%500:
                 print('VERIFIED',j,flush=True)
-        print('V2 RESTORED AND VERIFIED',len(checks),target,flush=True)
+        print('V2.1 RESTORED AND VERIFIED',len(checks),target,flush=True)
     subprocess.run([sys.executable,str(HERE/'verify_tide.py'),str(target),'--quick'],check=True)
 
 
@@ -145,7 +146,8 @@ def main():
     parser.add_argument('output',type=Path)
     parser.add_argument('--base',type=Path,help='Existing complete v1.1 BB-2730 directory')
     parser.add_argument('--parts-dir',type=Path,help='Read local release parts in place of HTTPS')
-    parser.add_argument('--zip-only',action='store_true',help='Assemble only the three V2 ZIPs')
+    parser.add_argument('--v2',action='store_true',help='Source specified with --base is an already restored v2.0 project')
+    parser.add_argument('--zip-only',action='store_true',help='Assemble the three V2 ZIPs and the v2.1 supplement')
     args = parser.parse_args()
     folder=args.output.resolve()
     source=args.base.resolve(strict=True) if args.base else None
@@ -154,16 +156,26 @@ def main():
     if not args.zip_only and (folder/'BB-2730').exists():
         raise FileExistsError('Use a new output directory to preserve existing projects')
     folder.mkdir(parents=True,exist_ok=True)
+    if args.v2 and not source:
+        parser.error('--v2 requires --base pointing to a complete v2.0 project')
+    supplement = HERE/'V2.1-04-Rights.zip'
+    if digest(supplement)!=SUPPLEMENT_SHA:
+        raise ValueError('Invalid v2.1 supplement')
     archives=[]
-    for version in (['v2.0'] if source or args.zip_only else ['v1.1','v2.0']):
+    for version in ([] if args.v2 else ['v2.0'] if source or args.zip_only else ['v1.1','v2.0']):
         BASE_URL = 'https://github.com/wsd465/tideline-7922/releases/download/'+version+'/'
         for volume in volumes(version):
             archives.append(assemble(volume,folder,args.parts_dir))
             print('ZIP SHA256 OK',volume['name'],flush=True)
-    if not args.zip_only:
+    archives.append(supplement)
+    print('ZIP SHA256 OK',supplement.name,flush=True)
+    if args.zip_only:
+        out=folder/supplement.name
+        if not out.exists():shutil.copyfile(supplement,out)
+        if digest(out)!=SUPPLEMENT_SHA:raise ValueError('Conflicting rights ZIP in output')
+    else:
         restore(folder,source,archives)
 
 
 if __name__=='__main__':
     main()
-

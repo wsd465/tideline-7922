@@ -1,9 +1,32 @@
-Windows / Python 3.12 / Blender 4.5.3 LTS
-Local V2 parts, v1.1 source, separate output directory on the same computer.
+# 《潮汐三击》v2.1 恢复与复开实测
 
-python restore.py V2 --base restored/BB-2730 --parts-dir parts
+Windows · Python 3.12 · Blender 4.5.3 LTS。使用原版完整工程和本地 101 个分片，载入 v2.1 补充分卷，恢复至同一台电脑的新目录。未在第二台实体电脑上测试。
+
+## 恢复及校验
+
+下列路径用示例目录表示，输出保留校验结果。共 5,348 个文件，含 5,347 个被校验文件及校验清单自身。另逐项比对交付附件所列 12 个文件的大小与 SHA-256。
+
+~~~text
+python restore.py V21 --base restored/BB-2730 --parts-dir parts
 ZIP SHA256 OK V2-01-Project.zip
 ZIP SHA256 OK V2-02-Whitewater.zip
 ZIP SHA256 OK V2-03-Frames.zip
-V2 RESTORED AND VERIFIED 5347
-See the restoration report in the repository root for the project checks.
+ZIP SHA256 OK V2.1-04-Rights.zip
+V2.1 RESTORED AND VERIFIED 5348
+
+python verify_tide.py V21/BB-2730
+SHA256 OK 5347
+~~~
+
+## 四工程复开
+
+~~~text
+blender -b --factory-startup --python-exit-code 1 -P portable_check.py -- V21/BB-2730
+CHECK {"file": "01_project/main.blend", "version": "4.5.3 LTS", "range": [1, 480], "fps": 24, "missing": [], "libraries": 0, "collider": true, "mesh_vertices": {"1": 96598, "100": 143954, "214": 165156, "240": 159412, "334": 223366, "480": 138788}}
+CHECK {"file": "01_project/open_water.blend", "version": "4.5.3 LTS", "range": [1, 480], "fps": 24, "missing": [], "libraries": 0, "collider": false, "mesh_vertices": {"1": 86048, "100": 135412, "214": 126424, "240": 130336, "334": 147786, "480": 111164}}
+CHECK {"file": "05_edit/Assembly.blend", "version": "4.5.3 LTS", "range": [1, 480], "fps": 24, "missing": [], "libraries": 0, "image_count": 480, "sound": true}
+CHECK {"file": "01_project/TIDELINE.blend", "version": "4.5.3 LTS", "range": [1, 480], "fps": 24, "missing": [], "libraries": 0, "collider": true, "mesh_vertices": {"1": 96598, "100": 143954, "214": 165156, "240": 159412, "334": 200125, "480": 138788}, "samples": 16, "view": "AgX", "output": "//..\\04_render\\SH010\\SH010_", "camera_animation": true}
+PASS 4 projects / 480 frames / 0 missing
+~~~
+
+F100、F214、F334 撤柱时分别降低 1.3500、2.0999、4.3500 米。详见 [逐项测量](audit/expected.json)。
