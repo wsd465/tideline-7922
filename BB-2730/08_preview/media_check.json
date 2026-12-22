@@ -1,37 +1,41 @@
 {
-  "inputs": "480 consecutive PNG files, RGB 16-bit, 1920x1080. Each PNG header and CRC verified.",
+  "inputs": "480 consecutive RGB 16-bit PNGs, 1920x1080. PNG CRC verified.",
   "master": [
-    "Duration: 00:00:20.00, start: 0.000000, bitrate: 47214 kb/s",
-    "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 46984 kb/s, 24 fps, 24 tbr, 12288 tbn (default)",
+    "Duration: 00:00:20.00, start: 0.000000, bitrate: 50465 kb/s",
+    "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 50235 kb/s, 24 fps, 24 tbr, 12288 tbn (default)",
     "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 224 kb/s (default)"
   ],
   "review": [
-    "Duration: 00:00:20.00, start: 0.000000, bitrate: 2525 kb/s",
-    "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 2423 kb/s, 24 fps, 24 tbr, 12288 tbn (default)",
+    "Duration: 00:00:20.00, start: 0.000000, bitrate: 2515 kb/s",
+    "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 2413 kb/s, 24 fps, 24 tbr, 12288 tbn (default)",
     "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 96 kb/s (default)"
   ],
+  "master_sha256": "9f6502c02bd687de39cf2b5aa36e71a9302015f5c65ce584cbb4896082314878",
   "rerender_checks": [
     {
       "frame": 1,
-      "mean_error_8bit": 0.02736,
-      "max_error_8bit": 50,
-      "same_8bit_rgb": false,
-      "fraction_difference_over_5": 0.00010641718106995885
+      "mean_error_8bit": 0.01231,
+      "max_error_8bit": 1
     },
     {
       "frame": 240,
-      "mean_error_8bit": 0.02372,
-      "max_error_8bit": 37,
-      "same_8bit_rgb": false,
-      "fraction_difference_over_5": 2.218364197530864e-05
+      "mean_error_8bit": 0.01006,
+      "max_error_8bit": 1
+    },
+    {
+      "frame": 334,
+      "mean_error_8bit": 0.00796,
+      "max_error_8bit": 3
+    },
+    {
+      "frame": 344,
+      "mean_error_8bit": 0.0076,
+      "max_error_8bit": 1
     },
     {
       "frame": 480,
-      "mean_error_8bit": 0.01521,
-      "max_error_8bit": 37,
-      "same_8bit_rgb": false,
-      "fraction_difference_over_5": 5.465534979423868e-06
+      "mean_error_8bit": 0.48712,
+      "max_error_8bit": 100
     }
-  ],
-  "master_sha256": "22c83cd8bf359939fa6fc3ddbe0fbd06b9c62f663392d009616ff649754959c8"
+  ]
 }

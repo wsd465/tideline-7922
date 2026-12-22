@@ -81,21 +81,33 @@ def simulate():
             velocities=read('pVel',frame,3)
             pos,vel,cells,h,flow,shear=bed(points,velocities)
             speed=np.linalg.norm(vel,axis=1)
+            # At large run-up, keep the foam current on the lower continuous layer.
+            # The highest particle may belong to a breaking sheet far above it.
+            slip = np.clip((frame-286)/21,0.,1.)
+            current = flow
+            waterline = h
+            if slip > 0:
+                under = points[:,2] < 2.38
+                _,_,_,lower,drift_field,_ = bed(points[under],velocities[under])
+                weight = slip*np.clip((h-lower-.18)/.54,0.,1.)
+                waterline = h + weight*(lower-h)
+                current = flow + weight[:,None]*(drift_field-flow)
+
             life-=step
             ttl-=step
             ids=np.flatnonzero(life>0)
             u[ids]*=1-.22*step
             u[ids,2]-=9.81*step
             air[ids]+=u[ids]*step
-            ids_hit=ids[(air[ids,2]<=h[grid(air[ids])]+.018)&(u[ids,2]<0)]
+            ids_hit=ids[(air[ids,2]<=waterline[grid(air[ids])]+.018)&(u[ids,2]<0)]
             life[ids_hit]=0
             life[~inside(air)]=0
             floating=np.flatnonzero(ttl>0)
             local=grid(foam[floating])
-            v[floating]=v[floating]*.35+flow[local]*.65
+            v[floating]=v[floating]*.35+current[local]*.65
             movement=v[floating,:2]*step
             foam[floating,:2]+=movement
-            anchor=h[grid(foam[floating])]
+            anchor=waterline[grid(foam[floating])]
             foam[floating,2]=.34*foam[floating,2]+.66*(anchor+.065)
             ttl[floating[(anchor<-.72)|(abs(anchor-foam[floating,2])>.25)]]=0
             ttl[~inside(foam)]=0
@@ -119,13 +131,15 @@ def simulate():
                 life[idx]=rng.uniform(.42,1.22,len(idx))
             src=np.flatnonzero(exposed & (abs(pos[:,0])<4.) & (abs(pos[:,1])<3.75) &
                                (pos[:,2]>-.35) & ((shear>.44)|(np.abs(vel[:,2])>1.3)))
+            if slip > 0:
+                src = src[pos[src,2] <= waterline[cells[src]] + .35 + 6.*(1.-slip)]
             hit=ids_hit[inside(air[ids_hit])]
             splashes=np.concatenate((pos[rng.choice(src,min(1350,len(src)//4),replace=False)],air[hit[::2]]))
             ix=use_slots(ttl,len(splashes))
             foam[ix]=splashes[:len(ix)]+random_disk(len(ix),.037)
             address=grid(foam[ix])
-            foam[ix,2]=h[address]+rng.uniform(.047,.092,len(ix))
-            v[ix]=flow[address]
+            foam[ix,2]=waterline[address]+rng.uniform(.047,.092,len(ix))
+            v[ix]=current[address]
             ttl[ix]=rng.uniform(.32,1.46,len(ix))
             emit(a,air,life);emit(b,foam,ttl)
             w.writerow([frame,int((life>0).sum()),int(((life>0)&(u[:,2]<0)).sum()),len(hit),int((ttl>0).sum()),round(drift/step,5),round(total_path,5)])

@@ -41,6 +41,6 @@ for fn in ['01_project/main.blend','01_project/open_water.blend','05_edit/Assemb
    assert s.render.image_settings.color_depth=='16' and s.cycles.samples==16
    assert any(i.packed_file for i in bpy.data.images)
    check.update(samples=s.cycles.samples,view=s.view_settings.view_transform,output=s.render.filepath,camera_animation=True)
-   assert len([m for ob in s.objects for m in ob.modifiers if m.type=='MESH_CACHE' and m.cache_format=='PC2'])==2
+   assert len([m for ob in s.objects for m in ob.modifiers if m.type=='MESH_CACHE' and m.cache_format=='PC2'])==3
  print('CHECK',json.dumps(check),flush=True);report.append(check)
 print('PASS 4 projects / 480 frames / 0 missing',flush=True)

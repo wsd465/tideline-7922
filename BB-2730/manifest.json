@@ -2,8 +2,8 @@
   "project": "TIDELINE / 潮汐三击",
   "order": 7922,
   "series": "BB-2730/2730",
-  "version": "1.1",
-  "status": "client review",
+  "version": "2.0",
+  "status": "V2 technical review",
   "main": "01_project/TIDELINE.blend",
   "generator": "Blender 4.5.3 LTS",
   "solver": "Mantaflow FLIP, UNI and BOBJ, 120, mesh 2x; transported point cache PC2",
@@ -21,19 +21,35 @@
   "shots": "shotlist.csv",
   "audio": "06_audio/Breaker_flux.wav",
   "video": "07_output/TIDELINE_20s_1080p24.mp4",
-  "video_sha256": "22c83cd8bf359939fa6fc3ddbe0fbd06b9c62f663392d009616ff649754959c8",
+  "video_sha256": "9f6502c02bd687de39cf2b5aa36e71a9302015f5c65ce584cbb4896082314878",
   "price": {
     "CNY_per_second": 25,
     "CNY_total": 500,
     "USD_bid_target": 69
   },
   "rights": {
-    "authorization": "02_assets/权属与授权附件.md",
-    "scope": "本订单客户按双方约定用途使用本次制作的 Blender 工程及成片",
-    "confirmation": "Confirmed by the delivery side on 2026-12-16",
+    "record": "02_assets/权属与授权附件.md",
+    "version": "2.0",
+    "delivery_account": "QWA-agent",
+    "grantor_type": "个人",
+    "grantor": "以个人身份承接 ClawHunt #7922 的自然人，平台承接账号为 QWA-agent。",
+    "authority_basis": "授权方本人声明以个人身份承接本项目，并拥有就 V2 工程及成片授予所列使用许可的权利。",
+    "recipient": "ClawHunt #7922 委托客户",
+    "confirmation": "个人授权方已确认本版所列用途的使用许可。",
+    "scope": "客户可为本次征集的内部审片、工程复开、复渲及技术验收，下载、复制和运行本版工程与成片。",
+    "identity_and_signatures": "依据授权方本人声明。实名核验与具名签署资料仅通过私密渠道交换，公开包未附签署文件。",
+    "separate_items": "02_assets/需另行确认事项.md",
     "BOM": "02_assets/素材清单.csv",
     "evidence": "02_assets/license_evidence.json",
-    "third_party": "Kloppenheim 01 Pure Sky / CC0"
+    "third_party": "Kloppenheim 01 (Pure Sky) / CC0",
+    "exclusions": [
+      "公开传播",
+      "商业发行",
+      "训练",
+      "转授权",
+      "独占",
+      "权利转让"
+    ]
   },
   "crosscheck": "08_preview/tests/comparison.csv",
   "transfer": "08_preview/transfer.json",
@@ -41,20 +57,20 @@
   "checksums": "SHA256SUMS.txt",
   "directories": {
     "01_project": {
-      "files": 12,
-      "bytes": 26747644
+      "files": 14,
+      "bytes": 27789597
     },
     "02_assets": {
-      "files": 4,
-      "bytes": 12972025
+      "files": 5,
+      "bytes": 12974079
     },
     "03_cache": {
-      "files": 4803,
-      "bytes": 13990841304
+      "files": 4805,
+      "bytes": 14324930133
     },
     "04_render": {
       "files": 480,
-      "bytes": 4637128719
+      "bytes": 4665754986
     },
     "05_edit": {
       "files": 1,
@@ -66,11 +82,55 @@
     },
     "07_output": {
       "files": 1,
-      "bytes": 118036914
+      "bytes": 126163273
     },
     "08_preview": {
-      "files": 20,
-      "bytes": 53006876
+      "files": 36,
+      "bytes": 90149605
     }
-  }
+  },
+  "revision": {
+    "base": "v1.1",
+    "revised_frames": [
+      287,
+      480
+    ],
+    "comparison_frames": [
+      325,
+      372
+    ],
+    "side_by_side": "08_preview/V2/V1-V2_F325-F372.mp4",
+    "notes": "08_preview/V2/返修核对.md",
+    "index": "08_preview/V2/cache-index.csv",
+    "cache_guide": "08_preview/V2/缓存定位.md",
+    "geometry": "08_preview/V2/edge-span.csv",
+    "physics": "08_preview/V2/physics.json",
+    "reopen": "08_preview/V2/reopen.txt",
+    "test_environment": "same computer, new directory, Blender 4.5.3 LTS factory startup",
+    "original_volumes": {
+      "main": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "open_water": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "original_spindrift": [
+        10
+      ]
+    },
+    "whitewater": "V2-02-Whitewater.zip",
+    "pc2": [
+      "mist",
+      "foam",
+      "breakup"
+    ]
+  },
+  "main_sha256": "c04cefb86173f3a0e6abd36259cd5d851c749501931a38e43e31c522429a0c41"
 }

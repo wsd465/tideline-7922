@@ -1,6 +1,7 @@
 {
   "blender": "4.5.3 LTS",
   "relative_paths": [
+    "//../03_cache/spindrift_main/breakup.pc2",
     "//../03_cache/spindrift_main/foam.pc2",
     "//../03_cache/spindrift_main/mist.pc2",
     "//../03_cache/main"
@@ -42,7 +43,7 @@
     },
     {
       "frame": 334,
-      "mesh_vertex_count": 223366
+      "mesh_vertex_count": 200125
     },
     {
       "frame": 480,

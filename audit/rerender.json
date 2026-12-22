@@ -1,5 +1,27 @@
-{
-  "1": 0.012327031893004116,
-  "240": 0.009992605452674897,
-  "480": 0.011589666923868312
-}
+[
+  {
+    "frame": 1,
+    "mean_error_8bit": 0.01231,
+    "max_error_8bit": 1
+  },
+  {
+    "frame": 240,
+    "mean_error_8bit": 0.01006,
+    "max_error_8bit": 1
+  },
+  {
+    "frame": 334,
+    "mean_error_8bit": 0.00796,
+    "max_error_8bit": 3
+  },
+  {
+    "frame": 344,
+    "mean_error_8bit": 0.0076,
+    "max_error_8bit": 1
+  },
+  {
+    "frame": 480,
+    "mean_error_8bit": 0.48712,
+    "max_error_8bit": 100
+  }
+]

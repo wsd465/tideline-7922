@@ -21,7 +21,9 @@ def trace(kind,start,end):
  base=root/'03_cache/spindrift_main'
  with (base/(kind+'.pc2')).open('rb') as file:
   tag,version,n,offset,step,count=struct.unpack('<12siiffi',file.read(32))
-  assert tag.startswith(b'POINTCACHE2') and count==480 and offset==1 and step==1
+  assert tag.startswith(b'POINTCACHE2') and version==1 and count==480 and offset==1 and step==1
+  assert n=={'mist':42000,'foam':46000,'breakup':58000}[kind]
+  assert (base/(kind+'.pc2')).stat().st_size==32+12*n*count
   file.seek(32+12*n*(start-1))
   samples=[]
   for frame in range(start,end+1):
@@ -47,8 +49,16 @@ for f in (100,214,334):
  a,b=z99('main',f),z99('open_water',f)
  report['runup'].append([f,a,b,round(a-b,4)])
 assert all(abs(row[3]-ref)<.002 for row,ref in zip(report['runup'],[1.35,2.0999,4.35]))
-report['traces']=[trace('foam',183,195),trace('mist',345,357)]
+report['traces']=[trace('foam',183,195),trace('foam',335,347),trace('mist',345,357),trace('breakup',345,357)]
+assert all(report['traces'])
 with (root/'03_cache/spindrift_main/transport.csv').open() as f:
  rows=list(csv.DictReader(f));assert len(rows)==480
  report['reentry_events']=sum(int(row['reentered']) for row in rows)
+ assert [int(row['frame']) for row in rows]==list(range(1,481))
+ report['mist_returns_325_372']=sum(int(row['reentered']) for row in rows[324:372])
+with (root/'03_cache/spindrift_main/breakup.csv').open() as f:
+ rows=list(csv.DictReader(f))
+ assert [int(row['frame']) for row in rows]==list(range(1,481))
+ report['breakup_returns_325_372']=sum(int(row['returned']) for row in rows[324:372])
+ assert report['mist_returns_325_372']>0 and report['breakup_returns_325_372']>0
 print(json.dumps(report,ensure_ascii=False,indent=2))
